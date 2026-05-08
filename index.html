@@ -64,6 +64,7 @@
       z-index: -2;
       opacity: 0.9;
       transition: filter 0.8s ease, opacity 0.8s ease;
+      will-change: filter, opacity;
     }
 
     body.starry-mode::before {
@@ -88,7 +89,6 @@
       background: radial-gradient(ellipse at 50% 30%, rgba(100,150,255,0.15) 0%, transparent 60%);
     }
 
-    /* Conteneur pétales ET étoiles */
     .particles-bg {
       position: fixed;
       top: 0;
@@ -100,10 +100,11 @@
       overflow: hidden;
     }
 
-    .petal, .star-particle {
+    .petal, .star-particle, .spark-particle {
       position: absolute;
       animation: floatDown 8s infinite ease-in;
       opacity: 0;
+      will-change: transform, opacity;
     }
 
     .petal {
@@ -120,6 +121,13 @@
       opacity: 0;
     }
 
+    .spark-particle {
+      color: #fff;
+      font-size: 8px;
+      filter: drop-shadow(0 0 4px #ff99cc);
+      animation: floatSpark 4s infinite ease-in;
+    }
+
     @keyframes floatDown {
       0% { transform: translateY(-10vh) rotate(0deg) scale(0.5); opacity: 0; }
       10% { opacity: 0.9; }
@@ -134,7 +142,12 @@
       100% { transform: translateY(100vh) scale(1); opacity: 0; }
     }
 
-    /* Conteneur principal scrollable si nécessaire */
+    @keyframes floatSpark {
+      0% { transform: translateY(50vh) scale(0); opacity: 0; }
+      50% { opacity: 1; transform: scale(1.5); }
+      100% { transform: translateY(-20vh) scale(0); opacity: 0; }
+    }
+
     .scroll-container {
       width: 100%;
       height: 100%;
@@ -184,14 +197,27 @@
       text-align: center;
       position: relative;
       width: 100%;
+      animation: titleGlow 3s ease-in-out infinite;
     }
+
+    @keyframes titleGlow {
+      0%, 100% { filter: brightness(1); }
+      50% { filter: brightness(1.2); }
+    }
+
     .love-emoji {
       font-size: 56px;
       filter: drop-shadow(0 0 25px #ff3366) drop-shadow(0 0 10px #ff1754);
-      animation: pulseGlow 2.2s infinite ease-in-out;
+      animation: pulseGlow 2.2s infinite ease-in-out, floatEmoji 4s ease-in-out infinite;
       display: inline-block;
       position: relative;
     }
+
+    @keyframes floatEmoji {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
     .kiss-animation {
       position: absolute;
       font-size: 28px;
@@ -199,16 +225,19 @@
       animation: kissPop 2s ease-out forwards;
       pointer-events: none;
     }
+
     @keyframes kissPop {
       0% { opacity: 0; transform: scale(0) rotate(0deg); }
       30% { opacity: 1; transform: scale(1.4) rotate(15deg); }
       100% { opacity: 0; transform: scale(0.8) rotate(-10deg) translateY(-30px); }
     }
+
     @keyframes pulseGlow {
       0% { transform: scale(1); filter: drop-shadow(0 0 15px #ff4d6d); }
       50% { transform: scale(1.08); filter: drop-shadow(0 0 35px #ff1744); }
       100% { transform: scale(1); filter: drop-shadow(0 0 15px #ff4d6d); }
     }
+
     h1 {
       font-size: 2.8rem;
       font-weight: 800;
@@ -219,7 +248,15 @@
       letter-spacing: -1px;
       margin: 6px 0 4px;
       text-shadow: 0 0 30px rgba(255,45,100,0.7);
+      animation: shimmer 3s ease-in-out infinite;
+      background-size: 200% 200%;
     }
+
+    @keyframes shimmer {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
     .subtitle {
       color: rgba(255,255,255,0.85);
       font-size: 0.9rem;
@@ -230,6 +267,13 @@
       border-radius: 30px;
       display: inline-block;
       backdrop-filter: blur(5px);
+      animation: fadeInUp 0.8s ease backwards;
+      animation-delay: 0.3s;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .input-group {
@@ -238,10 +282,16 @@
       flex-direction: column;
       gap: 16px;
     }
+
     .input-field {
       position: relative;
       width: 100%;
+      animation: fadeInUp 0.6s ease backwards;
     }
+
+    .input-field:nth-child(1) { animation-delay: 0.1s; }
+    .input-field:nth-child(2) { animation-delay: 0.2s; }
+
     .input-field input {
       width: 100%;
       padding: 16px 22px;
@@ -257,13 +307,22 @@
       transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1);
       box-shadow: 0 8px 25px rgba(0,0,0,0.5), inset 0 1px 1px rgba(255,255,255,0.1);
       letter-spacing: 0.3px;
+      will-change: transform, box-shadow;
     }
+
     .input-field input:focus {
       border-color: #ff2d55;
       box-shadow: 0 0 35px rgba(255,45,85,0.6), 0 8px 20px rgba(0,0,0,0.6);
       background: rgba(25, 20, 35, 0.85);
       transform: scale(1.01);
+      animation: inputGlow 1.5s ease-in-out infinite;
     }
+
+    @keyframes inputGlow {
+      0%, 100% { box-shadow: 0 0 35px rgba(255,45,85,0.6), 0 8px 20px rgba(0,0,0,0.6); }
+      50% { box-shadow: 0 0 50px rgba(255,45,85,0.8), 0 8px 25px rgba(0,0,0,0.7); }
+    }
+
     .input-field input::placeholder {
       color: rgba(255,255,255,0.4);
       font-weight: 400;
@@ -292,10 +351,20 @@
       border: 1px solid rgba(255,255,255,0.3);
       transform: translateZ(0);
       text-transform: uppercase;
+      animation: fadeInUp 0.6s ease backwards, buttonPulse 2s ease-in-out infinite;
+      animation-delay: 0.3s, 1s;
+      will-change: transform;
     }
+
+    @keyframes buttonPulse {
+      0%, 100% { box-shadow: 0 20px 40px rgba(15,168,74,0.5), 0 0 30px rgba(30,215,96,0.5); }
+      50% { box-shadow: 0 20px 50px rgba(15,168,74,0.7), 0 0 50px rgba(30,215,96,0.7); }
+    }
+
     .test-button:active {
       transform: scale(0.95);
       box-shadow: 0 12px 28px rgba(0,0,0,0.7);
+      transition: transform 0.1s ease;
     }
 
     .results-panel {
@@ -305,6 +374,7 @@
       gap: 14px;
       margin-top: 2px;
     }
+
     .stat-card {
       background: rgba(255, 245, 250, 0.06);
       backdrop-filter: blur(22px);
@@ -317,19 +387,27 @@
       border: 1px solid rgba(255,255,255,0.2);
       box-shadow: 0 12px 30px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.12);
       animation: cardPop 0.5s ease backwards;
-      transition: transform 0.2s ease;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      will-change: transform;
     }
+
     .stat-card:active {
       transform: scale(0.98);
     }
-    .stat-card:nth-child(2) { animation-delay: 0.1s; }
-    .stat-card:nth-child(3) { animation-delay: 0.2s; }
-    .stat-card:nth-child(4) { animation-delay: 0.3s; }
+
+    .stat-card:hover {
+      box-shadow: 0 15px 35px rgba(255,45,85,0.3), 0 12px 30px rgba(0,0,0,0.5);
+    }
+
+    .stat-card:nth-child(2) { animation-delay: 0.15s; }
+    .stat-card:nth-child(3) { animation-delay: 0.3s; }
+    .stat-card:nth-child(4) { animation-delay: 0.45s; }
 
     @keyframes cardPop {
-      0% { opacity: 0; transform: scale(0.85); }
-      100% { opacity: 1; transform: scale(1); }
+      0% { opacity: 0; transform: scale(0.85) translateY(10px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
     }
+
     .stat-label {
       color: rgba(255,255,255,0.9);
       font-weight: 600;
@@ -337,7 +415,14 @@
       display: flex;
       align-items: center;
       gap: 6px;
+      animation: labelShine 2s ease-in-out infinite;
     }
+
+    @keyframes labelShine {
+      0%, 100% { opacity: 0.9; }
+      50% { opacity: 1; }
+    }
+
     .stat-value {
       font-weight: 800;
       font-size: 1.5rem;
@@ -346,39 +431,56 @@
       -webkit-text-fill-color: transparent;
       background-clip: text;
       filter: drop-shadow(0 0 8px #ff1744);
+      animation: valueGlow 1.5s ease-in-out infinite;
     }
 
-    /* Jauge circulaire de compatibilité - CORRIGÉE */
+    @keyframes valueGlow {
+      0%, 100% { filter: drop-shadow(0 0 8px #ff1744); }
+      50% { filter: drop-shadow(0 0 15px #ff3366); }
+    }
+
     .circular-gauge-container {
       display: flex;
       justify-content: center;
       align-items: center;
       margin: 4px 0 2px;
       position: relative;
+      animation: gaugeAppear 0.8s ease backwards;
+      animation-delay: 0.2s;
     }
+
+    @keyframes gaugeAppear {
+      0% { opacity: 0; transform: scale(0.5) rotate(-180deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+
     .circular-gauge {
       position: relative;
       width: 130px;
       height: 130px;
       transform: rotate(-90deg);
     }
+
     .gauge-bg {
       fill: none;
       stroke: rgba(255,255,255,0.1);
       stroke-width: 8;
     }
+
     .gauge-fill {
       fill: none;
       stroke: url(#gaugeGradient);
       stroke-width: 8;
       stroke-linecap: round;
       transition: stroke-dashoffset 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+      filter: drop-shadow(0 0 8px #ff2d55);
     }
+
     .gauge-text {
       position: absolute;
       top: 50%;
       left: 50%;
-      transform: translate(-50%, -50%) rotate(0deg);
+      transform: translate(-50%, -50%);
       font-size: 1.8rem;
       font-weight: 800;
       background: linear-gradient(to bottom, #ffffff, #ffb3c6);
@@ -387,6 +489,12 @@
       background-clip: text;
       filter: drop-shadow(0 0 10px #ff3366);
       z-index: 2;
+      animation: textPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes textPulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); }
+      50% { transform: translate(-50%, -50%) scale(1.1); }
     }
 
     .message-box {
@@ -402,6 +510,13 @@
       font-size: 1rem;
       letter-spacing: 0.2px;
       line-height: 1.4;
+      animation: messageSlide 0.6s ease backwards;
+      animation-delay: 0.5s;
+    }
+
+    @keyframes messageSlide {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
     }
 
     .action-buttons {
@@ -411,6 +526,7 @@
       width: 100%;
       margin-top: 4px;
     }
+
     .share-btn, .download-btn, .retry-btn {
       background: rgba(255,255,255,0.1);
       backdrop-filter: blur(12px);
@@ -429,14 +545,23 @@
       font-size: 0.95rem;
       letter-spacing: 0.3px;
       box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      animation: buttonSlideUp 0.5s ease backwards;
+      will-change: transform;
     }
-    .share-btn { background: rgba(37, 211, 102, 0.2); border-color: rgba(37,211,102,0.45); }
-    .download-btn { background: rgba(255,45,85,0.22); border-color: rgba(255,45,85,0.5); }
-    .retry-btn { background: rgba(255,255,255,0.06); }
-    
+
+    .share-btn { animation-delay: 0.6s; background: rgba(37, 211, 102, 0.2); border-color: rgba(37,211,102,0.45); }
+    .download-btn { animation-delay: 0.7s; background: rgba(255,45,85,0.22); border-color: rgba(255,45,85,0.5); }
+    .retry-btn { animation-delay: 0.8s; background: rgba(255,255,255,0.06); }
+
+    @keyframes buttonSlideUp {
+      0% { opacity: 0; transform: translateY(15px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
     .share-btn:active, .download-btn:active, .retry-btn:active { 
       transform: scale(0.96); 
       opacity: 0.9;
+      transition: transform 0.1s ease;
     }
 
     .hidden {
@@ -457,7 +582,32 @@
       box-shadow: 0 40px 70px black;
       border: 2px solid #ff4d6d;
     }
+
     .export-names { font-size: 2rem; font-weight: 800; margin: 12px 0; }
+
+    /* Animation de loading */
+    .loading-spinner {
+      width: 30px;
+      height: 30px;
+      border: 3px solid rgba(255,255,255,0.3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Animation spéciale résultat parfait */
+    .perfect-glow {
+      animation: perfectPulse 0.5s ease-in-out 3;
+    }
+
+    @keyframes perfectPulse {
+      0%, 100% { box-shadow: 0 0 60px rgba(255,45,85,0.2); }
+      50% { box-shadow: 0 0 100px rgba(255,45,85,0.6), 0 0 200px rgba(255,45,85,0.3); }
+    }
   </style>
 </head>
 <body>
@@ -479,12 +629,11 @@
           <input type="text" id="name2" placeholder="Son prénom" autocomplete="off" enterkeyhint="done">
         </div>
         <button class="test-button" id="testBtn">
-          <span>✨</span> Tester la compatibilité <span>✨</span>
+          <span>✨</span> Tester la compatibilité  ( Crée pars NTH )<span></span>
         </button>
       </div>
 
       <div id="resultSection" class="results-panel hidden">
-        <!-- Jauge circulaire -->
         <div class="circular-gauge-container">
           <svg class="circular-gauge" viewBox="0 0 130 130" width="130" height="130">
             <defs>
@@ -508,7 +657,7 @@
         <div class="action-buttons">
           <button class="share-btn" id="shareBtn">📤 Partager le résultat</button>
           <button class="download-btn" id="downloadCardBtn">🖼️ Télécharger la carte</button>
-          <button class="retry-btn" id="retryBtn">↩️ Nouveau test</button>
+          <button class="retry-btn" id="retryBtn">Nouveau test</button>
         </div>
       </div>
     </main>
@@ -547,34 +696,49 @@
       const exportStats = document.getElementById('exportStats');
       const loveEmoji = document.getElementById('loveEmoji');
       const scrollContainer = document.getElementById('scrollContainer');
+      const appContainer = document.getElementById('appContainer');
 
-      const circumference = 2 * Math.PI * 58; // ~364.424
+      const circumference = 2 * Math.PI * 58;
 
       function createParticles() {
         const container = document.getElementById('particlesContainer');
         container.innerHTML = '';
+        
         // Pétales de roses
-        for (let i = 0; i < 20; i++) {
+        for (let i = 0; i < 15; i++) {
           const petal = document.createElement('div');
           petal.className = 'petal';
           petal.innerHTML = ['🌸','💮','🏵️','🌺','💐'][Math.floor(Math.random()*5)];
           petal.style.left = Math.random() * 100 + '%';
-          petal.style.animationDuration = (Math.random() * 7 + 7) + 's';
-          petal.style.animationDelay = Math.random() * 5 + 's';
-          petal.style.fontSize = (Math.random() * 18 + 14) + 'px';
+          petal.style.animationDuration = (Math.random() * 5 + 6) + 's';
+          petal.style.animationDelay = Math.random() * 3 + 's';
+          petal.style.fontSize = (Math.random() * 16 + 12) + 'px';
           container.appendChild(petal);
         }
+        
         // Étoiles
-        for (let i = 0; i < 25; i++) {
+        for (let i = 0; i < 20; i++) {
           const star = document.createElement('div');
           star.className = 'star-particle';
           star.innerHTML = '✨';
           star.style.left = Math.random() * 100 + '%';
-          star.style.animationDuration = (Math.random() * 5 + 5) + 's';
-          star.style.animationDelay = Math.random() * 4 + 's';
-          star.style.fontSize = (Math.random() * 12 + 8) + 'px';
+          star.style.animationDuration = (Math.random() * 4 + 4) + 's';
+          star.style.animationDelay = Math.random() * 3 + 's';
+          star.style.fontSize = (Math.random() * 10 + 6) + 'px';
           star.style.opacity = '0';
           container.appendChild(star);
+        }
+
+        // Particules scintillantes
+        for (let i = 0; i < 30; i++) {
+          const spark = document.createElement('div');
+          spark.className = 'spark-particle';
+          spark.innerHTML = '·';
+          spark.style.left = Math.random() * 100 + '%';
+          spark.style.top = Math.random() * 100 + '%';
+          spark.style.animationDuration = (Math.random() * 3 + 2) + 's';
+          spark.style.animationDelay = Math.random() * 2 + 's';
+          container.appendChild(spark);
         }
       }
       createParticles();
@@ -624,7 +788,7 @@
             marriage: 100,
             jealousy: 0,
             children: 1,
-            message: "✨ Couple légendaire ❤️ ( bah c'est mon site chuis pas con mdr ) L'univers vous a unis pour l'éternité."
+            message: "✨ Couple légendaire ❤️ L'univers vous a unis pour l'éternité."
           };
         }
         
@@ -651,18 +815,19 @@
           const progress = Math.min((timestamp - startTimestamp) / duration, 1);
           const current = Math.floor(progress * (end - start) + start);
           element.textContent = current + suffix;
-          if (progress < 1) window.requestAnimationFrame(step);
-          else element.textContent = end + suffix;
+          if (progress < 1) {
+            window.requestAnimationFrame(step);
+          } else {
+            element.textContent = end + suffix;
+          }
         };
         window.requestAnimationFrame(step);
       }
 
       function displayResults(data) {
-        // Réinitialiser la jauge
         gaugeFill.style.strokeDashoffset = circumference;
         gaugePercent.textContent = '0%';
         
-        // Animer la jauge circulaire
         setTimeout(() => {
           const offset = circumference - (data.compatibility / 100) * circumference;
           gaugeFill.style.strokeDashoffset = offset;
@@ -675,20 +840,20 @@
         
         romanticMessage.textContent = '“' + data.message + '”';
         
-        // Effets spéciaux
         if (data.compatibility >= 90) {
           activateStarryMode();
           if (data.compatibility === 100) {
             triggerKissAnimation();
+            appContainer.classList.add('perfect-glow');
             document.body.style.boxShadow = 'inset 0 0 120px rgba(255,40,80,0.7)';
-            setTimeout(() => { document.body.style.boxShadow = 'none'; }, 2500);
+            setTimeout(() => {
+              document.body.style.boxShadow = 'none';
+              appContainer.classList.remove('perfect-glow');
+            }, 2500);
           }
         }
         
-        // Scroll vers les résultats
-        setTimeout(() => {
-          scrollContainer.scrollTo({ top: 0, behavior: 'smooth' });
-        }, 100);
+        scrollContainer.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
       function runTest() {
@@ -698,7 +863,8 @@
           alert('💕 Entre les deux prénoms pour révéler votre compatibilité');
           return;
         }
-        testBtn.textContent = '✨ Analyse en cours... ✨';
+        
+        testBtn.innerHTML = '<div class="loading-spinner"></div> Analyse...';
         testBtn.disabled = true;
         
         setTimeout(() => {
@@ -707,10 +873,10 @@
           resultSection.classList.remove('hidden');
           displayResults(data);
           window.currentLoveData = { name1, name2, ...data };
-          testBtn.textContent = '✨ Tester la compatibilité ✨';
+          testBtn.innerHTML = '<span>✨</span> Tester la compatibilité <span>✨</span>';
           testBtn.disabled = false;
           if (window.navigator && window.navigator.vibrate) window.navigator.vibrate(20);
-        }, 750);
+        }, 600);
       }
 
       function resetToForm() {
@@ -736,17 +902,42 @@
       async function downloadCard() {
         if (!window.currentLoveData) return;
         const d = window.currentLoveData;
+        
+        // Remplir la carte exportable
         exportNames.textContent = d.name1 + ' ❤️ ' + d.name2;
         exportPercent.textContent = d.compatibility + '% compatibles';
-        exportStats.innerHTML = `<span>💍 ${d.marriage}%</span><span>😭 ${d.jealousy}%</span><span>👶 ${d.children}</span>`;
+        exportStats.innerHTML = `
+          <span style="background:rgba(255,255,255,0.1); padding:8px 14px; border-radius:20px;">💍 Mariage ${d.marriage}%</span>
+          <span style="background:rgba(255,255,255,0.1); padding:8px 14px; border-radius:20px;">😭 Jalousie ${d.jealousy}%</span>
+          <span style="background:rgba(255,255,255,0.1); padding:8px 14px; border-radius:20px;">👶 ${d.children} enfants</span>
+        `;
+        
         try {
-          const canvas = await html2canvas(exportCard, { backgroundColor: '#1a0e1a', scale: 2.2 });
-          const link = document.createElement('a');
-          link.download = 'love-test-carte.png';
-          link.href = canvas.toDataURL('image/png');
-          link.click();
+          // Attendre que le DOM soit mis à jour
+          await new Promise(resolve => setTimeout(resolve, 100));
+          
+          const canvas = await html2canvas(exportCard, {
+            backgroundColor: '#1a0e1a',
+            scale: 2,
+            allowTaint: true,
+            useCORS: true,
+            logging: false
+          });
+          
+          // Convertir en blob et télécharger
+          canvas.toBlob((blob) => {
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.download = 'love-test-carte.png';
+            link.href = url;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+          }, 'image/png');
         } catch (e) {
-          alert('Génération impossible, capture d\'écran rapide 😊');
+          console.error('Erreur export:', e);
+          alert('Impossible de générer l\'image. Essayez de faire une capture d\'écran 😊');
         }
       }
 
