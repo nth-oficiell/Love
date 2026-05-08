@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no, shrink-to-fit=yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Love Test ❤️ · Compatibilité Premium</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      touch-action: manipulation;
+      -webkit-overflow-scrolling: none;
+      overscroll-behavior: none;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: #050510;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: fixed;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+      -webkit-user-select: none;
+      background-image: radial-gradient(circle at 30% 40%, #2d0a1e 0%, #050510 70%);
+      transition: background-image 0.8s ease, box-shadow 0.6s ease;
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    }
+
+    body.starry-mode {
+      background-image: radial-gradient(circle at 30% 40%, #1a1a3e 0%, #020210 70%);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        url('https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?q=80&w=1974&auto=format&fit=crop'),
+        url('https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=2070&auto=format&fit=crop');
+      background-size: cover, cover;
+      background-position: center, bottom;
+      background-blend-mode: overlay;
+      filter: blur(18px) brightness(0.25) saturate(1.2);
+      transform: scale(1.15);
+      z-index: -2;
+      opacity: 0.9;
+      transition: filter 0.8s ease, opacity 0.8s ease;
+    }
+
+    body.starry-mode::before {
+      filter: blur(14px) brightness(0.15) saturate(0.8);
+      opacity: 0.7;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(ellipse at 50% 30%, rgba(255,45,85,0.18) 0%, transparent 60%);
+      z-index: -1;
+      pointer-events: none;
+      transition: background 0.8s ease;
+    }
+
+    body.starry-mode::after {
+      background: radial-gradient(ellipse at 50% 30%, rgba(100,150,255,0.15) 0%, transparent 60%);
+    }
+
+    /* Conteneur pétales ET étoiles */
+    .particles-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .petal, .star-particle {
+      position: absolute;
+      animation: floatDown 8s infinite ease-in;
+      opacity: 0;
+    }
+
+    .petal {
+      color: #ff6b8b;
+      font-size: 20px;
+      filter: drop-shadow(0 0 6px #ff3366);
+    }
+
+    .star-particle {
+      color: #ffd700;
+      font-size: 14px;
+      filter: drop-shadow(0 0 8px #ffe066);
+      animation: floatStar 6s infinite ease-in;
+      opacity: 0;
+    }
+
+    @keyframes floatDown {
+      0% { transform: translateY(-10vh) rotate(0deg) scale(0.5); opacity: 0; }
+      10% { opacity: 0.9; }
+      90% { opacity: 0.8; }
+      100% { transform: translateY(105vh) rotate(360deg) scale(1.2); opacity: 0; }
+    }
+
+    @keyframes floatStar {
+      0% { transform: translateY(-5vh) scale(0.2); opacity: 0; }
+      20% { opacity: 1; }
+      80% { opacity: 0.6; }
+      100% { transform: translateY(100vh) scale(1); opacity: 0; }
+    }
+
+    /* Conteneur principal scrollable si nécessaire */
+    .scroll-container {
+      width: 100%;
+      height: 100%;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      scroll-behavior: smooth;
+      overscroll-behavior: contain;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 460px;
+      background: rgba(18, 16, 28, 0.5);
+      backdrop-filter: blur(40px);
+      -webkit-backdrop-filter: blur(40px);
+      border-radius: 48px;
+      padding: 28px 22px 32px;
+      box-shadow: 
+        0 40px 80px rgba(0,0,0,0.9), 
+        inset 0 1px 0 rgba(255,255,255,0.2),
+        0 0 60px rgba(255,45,85,0.2);
+      border: 1.5px solid rgba(255,255,255,0.15);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      z-index: 10;
+      position: relative;
+      animation: fadeSlideUp 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: all 0.3s ease;
+      margin: auto;
+      transform: translateZ(0);
+      will-change: transform;
+    }
+
+    @keyframes fadeSlideUp {
+      0% { opacity: 0; transform: translateY(30px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .title-section {
+      text-align: center;
+      position: relative;
+      width: 100%;
+    }
+    .love-emoji {
+      font-size: 56px;
+      filter: drop-shadow(0 0 25px #ff3366) drop-shadow(0 0 10px #ff1754);
+      animation: pulseGlow 2.2s infinite ease-in-out;
+      display: inline-block;
+      position: relative;
+    }
+    .kiss-animation {
+      position: absolute;
+      font-size: 28px;
+      opacity: 0;
+      animation: kissPop 2s ease-out forwards;
+      pointer-events: none;
+    }
+    @keyframes kissPop {
+      0% { opacity: 0; transform: scale(0) rotate(0deg); }
+      30% { opacity: 1; transform: scale(1.4) rotate(15deg); }
+      100% { opacity: 0; transform: scale(0.8) rotate(-10deg) translateY(-30px); }
+    }
+    @keyframes pulseGlow {
+      0% { transform: scale(1); filter: drop-shadow(0 0 15px #ff4d6d); }
+      50% { transform: scale(1.08); filter: drop-shadow(0 0 35px #ff1744); }
+      100% { transform: scale(1); filter: drop-shadow(0 0 15px #ff4d6d); }
+    }
+    h1 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #ffffff 0%, #ffcfdf 70%, #ff99b6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -1px;
+      margin: 6px 0 4px;
+      text-shadow: 0 0 30px rgba(255,45,100,0.7);
+    }
+    .subtitle {
+      color: rgba(255,255,255,0.85);
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.4px;
+      background: rgba(255,255,255,0.08);
+      padding: 5px 16px;
+      border-radius: 30px;
+      display: inline-block;
+      backdrop-filter: blur(5px);
+    }
+
+    .input-group {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .input-field {
+      position: relative;
+      width: 100%;
+    }
+    .input-field input {
+      width: 100%;
+      padding: 16px 22px;
+      background: rgba(15, 15, 25, 0.65);
+      backdrop-filter: blur(25px);
+      -webkit-backdrop-filter: blur(25px);
+      border: 2px solid rgba(255,255,255,0.2);
+      border-radius: 32px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #fff;
+      outline: none;
+      transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.5), inset 0 1px 1px rgba(255,255,255,0.1);
+      letter-spacing: 0.3px;
+    }
+    .input-field input:focus {
+      border-color: #ff2d55;
+      box-shadow: 0 0 35px rgba(255,45,85,0.6), 0 8px 20px rgba(0,0,0,0.6);
+      background: rgba(25, 20, 35, 0.85);
+      transform: scale(1.01);
+    }
+    .input-field input::placeholder {
+      color: rgba(255,255,255,0.4);
+      font-weight: 400;
+      font-size: 0.9rem;
+    }
+
+    .test-button {
+      background: linear-gradient(135deg, #1ed760, #0fa84a);
+      border: none;
+      color: white;
+      font-weight: 700;
+      font-size: 1.3rem;
+      padding: 16px 28px;
+      border-radius: 60px;
+      width: 100%;
+      cursor: pointer;
+      box-shadow: 0 20px 40px rgba(15,168,74,0.5), 0 0 30px rgba(30,215,96,0.5);
+      letter-spacing: 0.5px;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 6px;
+      border: 1px solid rgba(255,255,255,0.3);
+      transform: translateZ(0);
+      text-transform: uppercase;
+    }
+    .test-button:active {
+      transform: scale(0.95);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.7);
+    }
+
+    .results-panel {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 2px;
+    }
+    .stat-card {
+      background: rgba(255, 245, 250, 0.06);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-radius: 28px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid rgba(255,255,255,0.2);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.12);
+      animation: cardPop 0.5s ease backwards;
+      transition: transform 0.2s ease;
+    }
+    .stat-card:active {
+      transform: scale(0.98);
+    }
+    .stat-card:nth-child(2) { animation-delay: 0.1s; }
+    .stat-card:nth-child(3) { animation-delay: 0.2s; }
+    .stat-card:nth-child(4) { animation-delay: 0.3s; }
+
+    @keyframes cardPop {
+      0% { opacity: 0; transform: scale(0.85); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    .stat-label {
+      color: rgba(255,255,255,0.9);
+      font-weight: 600;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .stat-value {
+      font-weight: 800;
+      font-size: 1.5rem;
+      background: linear-gradient(to right, #ff6b8b, #ff3355);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 0 8px #ff1744);
+    }
+
+    /* Jauge circulaire de compatibilité - CORRIGÉE */
+    .circular-gauge-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 4px 0 2px;
+      position: relative;
+    }
+    .circular-gauge {
+      position: relative;
+      width: 130px;
+      height: 130px;
+      transform: rotate(-90deg);
+    }
+    .gauge-bg {
+      fill: none;
+      stroke: rgba(255,255,255,0.1);
+      stroke-width: 8;
+    }
+    .gauge-fill {
+      fill: none;
+      stroke: url(#gaugeGradient);
+      stroke-width: 8;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .gauge-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(0deg);
+      font-size: 1.8rem;
+      font-weight: 800;
+      background: linear-gradient(to bottom, #ffffff, #ffb3c6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 0 10px #ff3366);
+      z-index: 2;
+    }
+
+    .message-box {
+      background: rgba(255, 220, 230, 0.08);
+      backdrop-filter: blur(18px);
+      border-radius: 24px;
+      padding: 16px 18px;
+      color: #fff;
+      font-style: italic;
+      font-weight: 500;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.2);
+      font-size: 1rem;
+      letter-spacing: 0.2px;
+      line-height: 1.4;
+    }
+
+    .action-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+      margin-top: 4px;
+    }
+    .share-btn, .download-btn, .retry-btn {
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.22);
+      color: white;
+      font-weight: 700;
+      padding: 14px 22px;
+      border-radius: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      cursor: pointer;
+      transition: all 0.25s;
+      font-size: 0.95rem;
+      letter-spacing: 0.3px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+    .share-btn { background: rgba(37, 211, 102, 0.2); border-color: rgba(37,211,102,0.45); }
+    .download-btn { background: rgba(255,45,85,0.22); border-color: rgba(255,45,85,0.5); }
+    .retry-btn { background: rgba(255,255,255,0.06); }
+    
+    .share-btn:active, .download-btn:active, .retry-btn:active { 
+      transform: scale(0.96); 
+      opacity: 0.9;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .export-card {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      width: 420px;
+      background: #1a0e1a;
+      background-image: linear-gradient(145deg, #3d1325, #0a1424);
+      border-radius: 44px;
+      padding: 32px;
+      color: white;
+      font-family: 'Inter', -apple-system, sans-serif;
+      box-shadow: 0 40px 70px black;
+      border: 2px solid #ff4d6d;
+    }
+    .export-names { font-size: 2rem; font-weight: 800; margin: 12px 0; }
+  </style>
+</head>
+<body>
+  <div class="particles-bg" id="particlesContainer"></div>
+
+  <div class="scroll-container" id="scrollContainer">
+    <main class="app-container" id="appContainer">
+      <div class="title-section">
+        <div class="love-emoji" id="loveEmoji">❤️‍🔥</div>
+        <h1>Love Test</h1>
+        <div class="subtitle">destin · compatibilité · passion</div>
+      </div>
+
+      <div id="formSection" class="input-group">
+        <div class="input-field">
+          <input type="text" id="name1" placeholder="Ton prénom" autocomplete="off" enterkeyhint="next">
+        </div>
+        <div class="input-field">
+          <input type="text" id="name2" placeholder="Son prénom" autocomplete="off" enterkeyhint="done">
+        </div>
+        <button class="test-button" id="testBtn">
+          <span>✨</span> Tester la compatibilité <span>✨</span>
+        </button>
+      </div>
+
+      <div id="resultSection" class="results-panel hidden">
+        <!-- Jauge circulaire -->
+        <div class="circular-gauge-container">
+          <svg class="circular-gauge" viewBox="0 0 130 130" width="130" height="130">
+            <defs>
+              <linearGradient id="gaugeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#ff1a4c" />
+                <stop offset="100%" stop-color="#ff99b6" />
+              </linearGradient>
+            </defs>
+            <circle class="gauge-bg" cx="65" cy="65" r="58"></circle>
+            <circle class="gauge-fill" id="gaugeFill" cx="65" cy="65" r="58" 
+                    stroke-dasharray="364.424" 
+                    stroke-dashoffset="364.424"></circle>
+          </svg>
+          <div class="gauge-text" id="gaugePercent">0%</div>
+        </div>
+        
+        <div class="stat-card"><span class="stat-label">💍 Mariage</span><span class="stat-value" id="marriageValue">0%</span></div>
+        <div class="stat-card"><span class="stat-label">😭 Jalousie</span><span class="stat-value" id="jealousyValue">0%</span></div>
+        <div class="stat-card"><span class="stat-label">👶 Enfants</span><span class="stat-value" id="childrenValue">0</span></div>
+        <div class="message-box" id="romanticMessage"></div>
+        <div class="action-buttons">
+          <button class="share-btn" id="shareBtn">📤 Partager le résultat</button>
+          <button class="download-btn" id="downloadCardBtn">🖼️ Télécharger la carte</button>
+          <button class="retry-btn" id="retryBtn">↩️ Nouveau test</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="exportCard" class="export-card">
+    <div style="text-align:center; font-size:3rem;">❤️</div>
+    <div class="export-names" id="exportNames"></div>
+    <div style="font-size:2.5rem; font-weight:800; color:#ff4d6d;" id="exportPercent"></div>
+    <div class="export-stats" id="exportStats" style="display:flex; flex-wrap:wrap; gap:12px; margin-top:16px; font-size:1.1rem;"></div>
+    <div style="margin-top:20px; text-align:center; opacity:0.8;">Love Test ❤️</div>
+  </div>
+
+  <script>
+    (function() {
+      const name1Input = document.getElementById('name1');
+      const name2Input = document.getElementById('name2');
+      const testBtn = document.getElementById('testBtn');
+      const formSection = document.getElementById('formSection');
+      const resultSection = document.getElementById('resultSection');
+      
+      const gaugeFill = document.getElementById('gaugeFill');
+      const gaugePercent = document.getElementById('gaugePercent');
+      const marriageValue = document.getElementById('marriageValue');
+      const jealousyValue = document.getElementById('jealousyValue');
+      const childrenValue = document.getElementById('childrenValue');
+      const romanticMessage = document.getElementById('romanticMessage');
+      
+      const shareBtn = document.getElementById('shareBtn');
+      const downloadCardBtn = document.getElementById('downloadCardBtn');
+      const retryBtn = document.getElementById('retryBtn');
+      
+      const exportCard = document.getElementById('exportCard');
+      const exportNames = document.getElementById('exportNames');
+      const exportPercent = document.getElementById('exportPercent');
+      const exportStats = document.getElementById('exportStats');
+      const loveEmoji = document.getElementById('loveEmoji');
+      const scrollContainer = document.getElementById('scrollContainer');
+
+      const circumference = 2 * Math.PI * 58; // ~364.424
+
+      function createParticles() {
+        const container = document.getElementById('particlesContainer');
+        container.innerHTML = '';
+        // Pétales de roses
+        for (let i = 0; i < 20; i++) {
+          const petal = document.createElement('div');
+          petal.className = 'petal';
+          petal.innerHTML = ['🌸','💮','🏵️','🌺','💐'][Math.floor(Math.random()*5)];
+          petal.style.left = Math.random() * 100 + '%';
+          petal.style.animationDuration = (Math.random() * 7 + 7) + 's';
+          petal.style.animationDelay = Math.random() * 5 + 's';
+          petal.style.fontSize = (Math.random() * 18 + 14) + 'px';
+          container.appendChild(petal);
+        }
+        // Étoiles
+        for (let i = 0; i < 25; i++) {
+          const star = document.createElement('div');
+          star.className = 'star-particle';
+          star.innerHTML = '✨';
+          star.style.left = Math.random() * 100 + '%';
+          star.style.animationDuration = (Math.random() * 5 + 5) + 's';
+          star.style.animationDelay = Math.random() * 4 + 's';
+          star.style.fontSize = (Math.random() * 12 + 8) + 'px';
+          star.style.opacity = '0';
+          container.appendChild(star);
+        }
+      }
+      createParticles();
+
+      function activateStarryMode() {
+        document.body.classList.add('starry-mode');
+        document.querySelectorAll('.star-particle').forEach(s => s.style.opacity = '1');
+        document.querySelectorAll('.petal').forEach(p => p.style.opacity = '0.3');
+        setTimeout(() => {
+          document.body.classList.remove('starry-mode');
+          document.querySelectorAll('.star-particle').forEach(s => s.style.opacity = '0');
+          document.querySelectorAll('.petal').forEach(p => p.style.opacity = '1');
+        }, 4000);
+      }
+
+      function triggerKissAnimation() {
+        const kiss = document.createElement('span');
+        kiss.className = 'kiss-animation';
+        kiss.innerHTML = '💋';
+        kiss.style.left = '50%';
+        kiss.style.top = '40%';
+        kiss.style.transform = 'translate(-50%, -50%)';
+        loveEmoji.appendChild(kiss);
+        setTimeout(() => kiss.remove(), 2000);
+      }
+
+      function getMessageByScore(compat) {
+        if (compat < 30) return "L'amour est un risque... mais tentez quand même 😅";
+        if (compat < 60) return "Y'a du potentiel, faut travailler la communication 💬";
+        if (compat < 85) return "Très belle connexion, l'alchimie opère ✨";
+        if (compat < 99) return "Âmes sœurs détectées, protégez cette flamme 🔥";
+        return "LEGENDAIRE. L'univers s'incline devant vous 🌌";
+      }
+
+      function getCompatibilityData(name1, name2) {
+        const n1 = name1.trim().toLowerCase();
+        const n2 = name2.trim().toLowerCase();
+        
+        const isLegendary = (n1.includes('lee-lou') && n2.includes('nathanael')) ||
+                            (n1.includes('nathanael') && n2.includes('lee-lou')) ||
+                            (n1 === 'leelou' && n2 === 'nathanael') ||
+                            (n1 === 'nathanael' && n2 === 'leelou');
+        
+        if (isLegendary) {
+          return {
+            compatibility: 100,
+            marriage: 100,
+            jealousy: 0,
+            children: 3,
+            message: "✨ Couple légendaire ❤️ L'univers vous a unis pour l'éternité."
+          };
+        }
+        
+        const combined = (n1 + n2).toLowerCase();
+        let hash = 0;
+        for (let i = 0; i < combined.length; i++) {
+          hash = (hash * 31 + combined.charCodeAt(i)) & 0xFFFFFFFF;
+        }
+        let compat = 58 + (Math.abs(hash) % 41);
+        let marriage = Math.min(97, compat - (Math.abs(hash) % 18) + 6);
+        marriage = Math.max(42, marriage);
+        let jealousy = 8 + (Math.abs(hash * 7) % 68);
+        let children = Math.abs(hash * 3) % 6;
+        
+        const msg = getMessageByScore(compat);
+        return { compatibility: compat, marriage, jealousy, children, message: msg };
+      }
+
+      function animateValue(element, start, end, duration, suffix) {
+        if (start === end) { element.textContent = end + suffix; return; }
+        let startTimestamp = null;
+        const step = (timestamp) => {
+          if (!startTimestamp) startTimestamp = timestamp;
+          const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+          const current = Math.floor(progress * (end - start) + start);
+          element.textContent = current + suffix;
+          if (progress < 1) window.requestAnimationFrame(step);
+          else element.textContent = end + suffix;
+        };
+        window.requestAnimationFrame(step);
+      }
+
+      function displayResults(data) {
+        // Réinitialiser la jauge
+        gaugeFill.style.strokeDashoffset = circumference;
+        gaugePercent.textContent = '0%';
+        
+        // Animer la jauge circulaire
+        setTimeout(() => {
+          const offset = circumference - (data.compatibility / 100) * circumference;
+          gaugeFill.style.strokeDashoffset = offset;
+          animateValue(gaugePercent, 0, data.compatibility, 1000, '%');
+        }, 80);
+
+        animateValue(marriageValue, 0, data.marriage, 800, '%');
+        animateValue(jealousyValue, 0, data.jealousy, 800, '%');
+        animateValue(childrenValue, 0, data.children, 700, '');
+        
+        romanticMessage.textContent = '“' + data.message + '”';
+        
+        // Effets spéciaux
+        if (data.compatibility >= 90) {
+          activateStarryMode();
+          if (data.compatibility === 100) {
+            triggerKissAnimation();
+            document.body.style.boxShadow = 'inset 0 0 120px rgba(255,40,80,0.7)';
+            setTimeout(() => { document.body.style.boxShadow = 'none'; }, 2500);
+          }
+        }
+        
+        // Scroll vers les résultats
+        setTimeout(() => {
+          scrollContainer.scrollTo({ top: 0, behavior: 'smooth' });
+        }, 100);
+      }
+
+      function runTest() {
+        const name1 = name1Input.value.trim();
+        const name2 = name2Input.value.trim();
+        if (!name1 || !name2) {
+          alert('💕 Entre les deux prénoms pour révéler votre compatibilité');
+          return;
+        }
+        testBtn.textContent = '✨ Analyse en cours... ✨';
+        testBtn.disabled = true;
+        
+        setTimeout(() => {
+          const data = getCompatibilityData(name1, name2);
+          formSection.classList.add('hidden');
+          resultSection.classList.remove('hidden');
+          displayResults(data);
+          window.currentLoveData = { name1, name2, ...data };
+          testBtn.textContent = '✨ Tester la compatibilité ✨';
+          testBtn.disabled = false;
+          if (window.navigator && window.navigator.vibrate) window.navigator.vibrate(20);
+        }, 750);
+      }
+
+      function resetToForm() {
+        resultSection.classList.add('hidden');
+        formSection.classList.remove('hidden');
+        gaugeFill.style.strokeDashoffset = circumference;
+        gaugePercent.textContent = '0%';
+        window.currentLoveData = null;
+        scrollContainer.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      async function shareResults() {
+        if (!window.currentLoveData) return;
+        const d = window.currentLoveData;
+        const text = `❤️ Love Test : ${d.name1} + ${d.name2} = ${d.compatibility}% compatibilité ! 💍 Mariage: ${d.marriage}% | 😭 Jalousie: ${d.jealousy}% | 👶 Enfants: ${d.children}`;
+        if (navigator.share) {
+          try { await navigator.share({ title: 'Love Test ❤️', text }); } catch(e){}
+        } else {
+          navigator.clipboard.writeText(text).then(() => alert('📋 Résultat copié !'));
+        }
+      }
+
+      async function downloadCard() {
+        if (!window.currentLoveData) return;
+        const d = window.currentLoveData;
+        exportNames.textContent = d.name1 + ' ❤️ ' + d.name2;
+        exportPercent.textContent = d.compatibility + '% compatibles';
+        exportStats.innerHTML = `<span>💍 ${d.marriage}%</span><span>😭 ${d.jealousy}%</span><span>👶 ${d.children}</span>`;
+        try {
+          const canvas = await html2canvas(exportCard, { backgroundColor: '#1a0e1a', scale: 2.2 });
+          const link = document.createElement('a');
+          link.download = 'love-test-carte.png';
+          link.href = canvas.toDataURL('image/png');
+          link.click();
+        } catch (e) {
+          alert('Génération impossible, capture d\'écran rapide 😊');
+        }
+      }
+
+      // Empêcher le scroll par défaut sur le body
+      document.addEventListener('touchmove', function(e) {
+        if (e.target.closest('.scroll-container')) return;
+        e.preventDefault();
+      }, { passive: false });
+
+      testBtn.addEventListener('click', runTest);
+      name2Input.addEventListener('keypress', (e) => { if (e.key === 'Enter') runTest(); });
+      shareBtn.addEventListener('click', shareResults);
+      downloadCardBtn.addEventListener('click', downloadCard);
+      retryBtn.addEventListener('click', resetToForm);
+    })();
+  </script>
+</body>
+</html>
